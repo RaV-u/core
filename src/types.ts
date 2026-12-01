@@ -19,6 +19,7 @@ export const REJECTION_CODES = [
   'invalid_phone',
   'invalid_email',
   'missing_verification',
+  'invalid_verification',
   'duplicate',
   'invalid_amount',
 ] as const;
