@@ -1,3 +1,4 @@
+export * from './dedupe.js';
 export * from './mapping.js';
 export * from './phone.js';
 export * from './types.js';
