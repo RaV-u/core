@@ -3,5 +3,7 @@ export * from './batch.js';
 export * from './dedupe.js';
 export * from './mapping.js';
 export * from './phone.js';
+export * from './report.js';
+export * from './sample.js';
 export * from './types.js';
 export * from './validate.js';
