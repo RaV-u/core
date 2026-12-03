@@ -121,6 +121,28 @@ describe('renderReportCsv', () => {
     };
     expect(renderReportCsv(buildReport(odd))).toContain('"a,""b""",rejected,,duplicate,"line\nbreak"');
   });
+
+  it('neutralizes values that spreadsheets would evaluate as formulas', () => {
+    const dangerous: Batch = {
+      name: 'x',
+      createdAt: now,
+      transfers: [],
+      rejections: [
+        { submissionId: '=HYPERLINK("https://example.org","click")', code: 'duplicate' },
+        { submissionId: '+12', code: 'duplicate' },
+        { submissionId: '-12', code: 'duplicate' },
+        { submissionId: '@SUM(1,2)', code: 'duplicate' },
+        { submissionId: '101', code: 'duplicate' },
+      ],
+    };
+    const csv = renderReportCsv(buildReport(dangerous));
+
+    expect(csv).toContain('"\'=HYPERLINK(""https://example.org"",""click"")",rejected,,duplicate,');
+    expect(csv).toContain("'+12,rejected,,duplicate,");
+    expect(csv).toContain("'-12,rejected,,duplicate,");
+    expect(csv).toContain('"\'@SUM(1,2)",rejected,,duplicate,');
+    expect(csv).toContain('101,rejected,,duplicate,');
+  });
 });
 
 describe('renderReportMarkdown', () => {
