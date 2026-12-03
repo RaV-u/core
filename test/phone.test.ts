@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { normalizePhone } from '../src/index.js';
+import { isSupportedCountry, normalizePhone } from '../src/index.js';
+
+describe('isSupportedCountry', () => {
+  it('recognizes supported uppercase country codes', () => {
+    expect(isSupportedCountry('KE')).toBe(true);
+    expect(isSupportedCountry('ZZ')).toBe(false);
+    expect(isSupportedCountry('ke')).toBe(false);
+  });
+});
 
 describe('normalizePhone', () => {
   it('keeps a valid international number', () => {
