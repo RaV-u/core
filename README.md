@@ -61,7 +61,7 @@ add up.
 | Function | What it does |
 |---|---|
 | `mapSubmission`, `resolvePath` | Pick fields out of a submission. Handles KoboToolbox group paths (`group/question`) and repeat groups (`members[0]/name`). |
-| `normalizePhone` | Turns local formats into E.164 using a default country |
+| `normalizePhone`, `isSupportedCountry` | Turns local formats into E.164 and validates supported country codes |
 | `validateBeneficiary` | Checks the contact and the verification value, and returns a cleaned copy |
 | `dedupe` | Drops repeat registrations, keeping the first |
 | `createAmountCalculator`, `parseAmount`, `formatAmount`, `sumAmounts` | Exact decimal money: flat or per-household amounts, a cap, rounding |
