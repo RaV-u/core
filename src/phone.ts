@@ -1,4 +1,8 @@
-import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
+import {
+  isSupportedCountry as isLibPhoneSupportedCountry,
+  parsePhoneNumberFromString,
+  type CountryCode,
+} from 'libphonenumber-js';
 
 export type { CountryCode };
 
@@ -7,6 +11,10 @@ export type PhoneFailure = 'empty' | 'needs_country' | 'unparseable' | 'invalid'
 export type PhoneResult =
   | { ok: true; e164: string }
   | { ok: false; reason: PhoneFailure };
+
+export function isSupportedCountry(code: string): code is CountryCode {
+  return isLibPhoneSupportedCountry(code);
+}
 
 export function normalizePhone(input: string, defaultCountry?: CountryCode): PhoneResult {
   const text = input.trim();
